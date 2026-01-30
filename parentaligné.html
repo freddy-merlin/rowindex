@@ -1,0 +1,1769 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent Aligné — Mini-formation pour parents épuisés mais engagés</title>
+    <meta name="description" content="Une mini-formation psycho-émotionnelle pour reprendre ton calme intérieur et redevenir le parent solide, doux et confiant que tu veux être.">
+    
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Fonts: Distinctive editorial pairing - optimized loading -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@400;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        /* CSS Variables for brand colors */
+        :root {
+            --primary-orange: #F28C28;
+            --primary-orange-hover: #E67E22;
+            --primary-red: #C94A3A;
+            --bg-warm: #FFF6ED;
+            --text-dark: #3A3A3A;
+        }
+        
+        /* Custom fonts */
+        .font-display {
+            font-family: 'Cormorant', serif;
+        }
+        
+        .font-body {
+            font-family: 'Jost', sans-serif;
+        }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Jost', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        
+        /* Animated entrance */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 1s ease-out forwards;
+        }
+        
+        /* Staggered animation delays */
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-500 { animation-delay: 0.5s; }
+        
+        /* Initial state for animations */
+        .animate-on-load {
+            opacity: 0;
+        }
+        
+        /* CTA Button styles */
+        .cta-button {
+            background: var(--primary-orange);
+            color: white;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-button:hover {
+            background: var(--primary-orange-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(242, 140, 40, 0.3);
+        }
+        
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .cta-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        /* Decorative elements */
+        .decorative-line {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-orange), transparent);
+        }
+        
+        /* Subtle background pattern with bubbles */
+        .bg-pattern {
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(242, 140, 40, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(201, 74, 58, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(255, 214, 168, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 70% 40%, rgba(255, 214, 168, 0.03) 0%, transparent 40%);
+        }
+        
+        /* Card hover effects */
+        .module-card {
+            transition: all 0.4s ease;
+            border-left: 4px solid transparent;
+        }
+        
+        .module-card:hover {
+            border-left-color: var(--primary-orange);
+            transform: translateX(8px);
+            background: rgba(242, 140, 40, 0.03);
+        }
+        
+        /* Checkmark styling */
+        .checkmark {
+            color: var(--primary-orange);
+            font-weight: 600;
+        }
+        
+        /* Section reveal on scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Price styling */
+        .price-old {
+            position: relative;
+        }
+        
+        .price-old::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 100%;
+            height: 2px;
+            background: var(--primary-red);
+            transform: rotate(-5deg);
+        }
+        
+        /* FAQ Accordion */
+        .faq-item {
+            border-bottom: 1px solid rgba(242, 140, 40, 0.2);
+        }
+        
+        .faq-question {
+            padding: 1.5rem 0;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-question:hover {
+            color: var(--primary-orange);
+        }
+        
+        .faq-question::after {
+            content: '+';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            color: var(--primary-orange);
+            transition: transform 0.3s ease;
+        }
+        
+        .faq-question.active::after {
+            content: '−';
+            transform: translateY(-50%) rotate(0deg);
+        }
+        
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease;
+            padding: 0 0 0 1rem;
+        }
+        
+        .faq-answer.open {
+            max-height: 300px;
+            padding: 0 0 1.5rem 1rem;
+        }
+        
+        /* Header logo */
+        .logo {
+            height: 40px;
+            width: auto;
+        }
+        
+        /* Lazy loading for images */
+        img {
+            content-visibility: auto;
+        }
+        
+        /* Floating bubbles animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        
+        .floating-bubble {
+            animation: float 6s ease-in-out infinite;
+            position: absolute;
+            z-index: 0;
+            opacity: 0.1;
+        }
+        
+        /* Module cards improved */
+        .module-card-improved {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .module-card-improved::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(242, 140, 40, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+        
+        .module-card-improved:hover::before {
+            left: 100%;
+        }
+        
+        /* Mockup styling */
+        .mockup-container {
+            position: relative;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .mockup-screen {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .mockup-header {
+            background: linear-gradient(90deg, #F28C28, #C94A3A);
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .mockup-content {
+            padding: 20px;
+        }
+        
+        .mockup-module {
+            background: #FFF6ED;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-left: 4px solid #F28C28;
+        }
+        
+        .mockup-video {
+            background: #3A3A3A;
+            border-radius: 8px;
+            height: 150px;
+            margin-bottom: 10px;
+            position: relative;
+        }
+        
+        .mockup-video::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: #F28C28;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+        
+        .mockup-video::after {
+            content: '▶';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 20px;
+        }
+        
+        .mockup-play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: #F28C28;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            box-shadow: 0 4px 12px rgba(242, 140, 40, 0.3);
+        }
+        
+        .mockup-progress {
+            height: 6px;
+            background: #e5e7eb;
+            border-radius: 3px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+        
+        .mockup-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #F28C28, #C94A3A);
+            width: 65%;
+            border-radius: 3px;
+        }
+        
+        /* ========================================
+           HERO SECTION - NOUVELLE VERSION
+           ======================================== */
+        
+        /* Hero background with overlay */
+        .hero-bg {
+            background-image: linear-gradient(rgba(255, 246, 237, 0.85), rgba(255, 246, 237, 0.9)), 
+                              url('https://i.ibb.co/CshQbPdb/Jan-27-2026-08-10-22-PM.webp');
+            background-size: cover;
+            background-position: center 30%;
+            background-attachment: fixed;
+            position: relative;
+        }
+        
+        /* Workbook mockup styles */
+        .workbook-mockup {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(242, 140, 40, 0.1);
+            transform: perspective(1000px) rotateY(-5deg) rotateX(2deg);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .workbook-mockup:hover {
+            transform: perspective(1000px) rotateY(0deg) rotateX(0deg) translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(242, 140, 40, 0.2);
+        }
+        
+        .workbook-cover {
+            background: linear-gradient(135deg, #F28C28, #C94A3A);
+            color: white;
+            padding: 30px 25px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .workbook-cover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 60%, rgba(255,255,255,0.1) 60%, rgba(255,255,255,0.1) 70%, transparent 70%);
+        }
+        
+        .workbook-pages {
+            background: #f9f9f9;
+            padding: 25px;
+            position: relative;
+        }
+        
+        .workbook-page {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            position: relative;
+            border-left: 4px solid #F28C28;
+        }
+        
+        .workbook-page::before {
+            content: '';
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            background: #FFF6ED;
+            border-radius: 50%;
+            border: 2px solid #F28C28;
+        }
+        
+        .workbook-page h4 {
+            font-family: 'Cormorant', serif;
+            font-weight: 600;
+            color: #3A3A3A;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+        
+        .workbook-page p {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.4;
+        }
+        
+        .workbook-sticker {
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            background: #FFF6ED;
+            color: #F28C28;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            box-shadow: 0 4px 8px rgba(242, 140, 40, 0.2);
+            z-index: 2;
+        }
+        
+        /* ========================================
+           MOBILE OPTIMIZATIONS - RESPONSIVE FIXES
+           ======================================== */
+        
+        /* Mobile typography adjustments */
+        @media (max-width: 640px) {
+            body {
+                line-height: 1.6;
+            }
+            
+            /* Hero section mobile */
+            .hero-title {
+                font-size: 1.875rem !important; /* 30px */
+                line-height: 1.2 !important;
+                margin-bottom: 1.5rem !important;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.5rem !important; /* 24px */
+                line-height: 1.3 !important;
+                margin-bottom: 1.5rem !important;
+            }
+            
+            .hero-description {
+                font-size: 1.125rem !important; /* 18px */
+                line-height: 1.5 !important;
+                margin-bottom: 1.5rem !important;
+            }
+            
+            .hero-promise {
+                font-size: 1rem !important; /* 16px */
+                line-height: 1.5 !important;
+                padding: 1.5rem !important;
+                margin-bottom: 1.5rem !important;
+            }
+            
+            /* CTA Button mobile - RÉDUIT */
+            .cta-button {
+                padding: 0.875rem 1.5rem !important;
+                font-size: 1rem !important;
+                width: 100%;
+                text-align: center;
+            }
+            
+            .cta-button span {
+                font-size: 1rem !important;
+            }
+            
+            /* Hero background mobile - fixed to avoid parallax issues */
+            .hero-bg {
+                background-attachment: scroll;
+                background-position: center center;
+            }
+            
+            /* Workbook mockup mobile */
+            .workbook-mockup {
+                transform: none !important;
+                margin-top: 2rem;
+            }
+            
+            .workbook-mockup:hover {
+                transform: translateY(-5px) !important;
+            }
+            
+            .workbook-cover {
+                padding: 20px 15px;
+            }
+            
+            .workbook-pages {
+                padding: 15px;
+            }
+            
+            .workbook-page {
+                padding: 15px;
+                margin-bottom: 10px;
+            }
+            
+            /* Section headings mobile */
+            h2 {
+                font-size: 1.875rem !important; /* 30px */
+                line-height: 1.2 !important;
+                margin-bottom: 1.5rem !important;
+            }
+            
+            h3 {
+                font-size: 1.25rem !important; /* 20px */
+                line-height: 1.3 !important;
+            }
+            
+            /* Reduce spacing between elements */
+            .space-y-6 > * + * {
+                margin-top: 1rem !important;
+            }
+            
+            .space-y-8 > * + * {
+                margin-top: 1.5rem !important;
+            }
+            
+            /* Card padding reduction */
+            .module-card {
+                padding: 0.875rem !important;
+            }
+            
+            .module-card p {
+                font-size: 0.9375rem !important; /* 15px */
+                line-height: 1.4 !important;
+            }
+            
+            /* Module cards improved - mobile */
+            .module-card-improved {
+                padding: 1rem !important;
+                margin-bottom: 0.75rem !important;
+            }
+            
+            .module-card-improved h3 {
+                font-size: 1.125rem !important;
+                margin-bottom: 0.5rem !important;
+            }
+            
+            .module-card-improved p {
+                font-size: 0.9375rem !important;
+                line-height: 1.4 !important;
+            }
+            
+            /* Two column grid to single column on mobile */
+            .grid.md\\:grid-cols-2 {
+                grid-template-columns: 1fr !important;
+                gap: 0.75rem !important;
+            }
+            
+            /* Logo mobile */
+            .logo {
+                height: 32px;
+            }
+            
+            /* Floating bubbles - hide on mobile for performance */
+            .floating-bubble {
+                display: none;
+            }
+            
+            /* Reduce section padding on mobile */
+            section {
+                padding-top: 2.5rem !important;
+                padding-bottom: 2.5rem !important;
+            }
+            
+            /* Container padding mobile */
+            .container {
+                padding-left: 1rem !important;
+                padding-right: 1rem !important;
+            }
+            
+            /* Text size adjustments */
+            .text-xl {
+                font-size: 1rem !important;
+            }
+            
+            .text-2xl {
+                font-size: 1.25rem !important;
+            }
+            
+            .text-3xl {
+                font-size: 1.5rem !important;
+            }
+            
+            .text-4xl {
+                font-size: 1.75rem !important;
+            }
+            
+            .text-5xl {
+                font-size: 2rem !important;
+            }
+            
+            .text-6xl {
+                font-size: 2.25rem !important;
+            }
+            
+            /* Background boxes mobile */
+            .bg-white\\/60,
+            .bg-white,
+            .bg-\\[\\#FFF6ED\\] {
+                padding: 1.5rem !important;
+                margin-bottom: 1.5rem !important;
+            }
+            
+            /* List spacing mobile */
+            ul.space-y-4 > li {
+                margin-top: 0.75rem !important;
+            }
+            
+            ul.space-y-3 > li {
+                margin-top: 0.5rem !important;
+            }
+            
+            /* FAQ mobile */
+            .faq-question {
+                padding: 1rem 0 !important;
+                padding-right: 2.5rem !important;
+            }
+            
+            .faq-question h3 {
+                font-size: 1.125rem !important;
+            }
+            
+            .faq-answer {
+                font-size: 0.9375rem !important;
+                padding-left: 0.5rem !important;
+            }
+            
+            /* Price section mobile */
+            .price-old {
+                font-size: 1.5rem !important;
+            }
+            
+            /* Image container mobile */
+            .rounded-2xl.overflow-hidden.shadow-xl img {
+                width: 100%;
+                height: auto;
+            }
+            
+            /* Decorative line mobile */
+            .decorative-line {
+                width: 40px;
+                margin-bottom: 1rem !important;
+            }
+            
+            /* Mockup mobile - smaller */
+            .mockup-container {
+                padding: 1rem !important;
+            }
+            
+            .mockup-content {
+                padding: 1rem !important;
+            }
+            
+            .mockup-module {
+                padding: 0.75rem !important;
+                margin-bottom: 0.5rem !important;
+            }
+            
+            .mockup-module h4 {
+                font-size: 0.875rem !important;
+            }
+            
+            .mockup-module p {
+                font-size: 0.75rem !important;
+            }
+            
+            /* Photo profile mobile */
+            .w-64.h-64 {
+                width: 12rem !important;
+                height: 12rem !important;
+            }
+            
+            /* Grid spacing mobile */
+            .gap-12 {
+                gap: 1.5rem !important;
+            }
+            
+            .gap-8 {
+                gap: 1rem !important;
+            }
+            
+            .gap-6 {
+                gap: 0.75rem !important;
+            }
+            
+            /* Reduce line height for better mobile readability */
+            p {
+                line-height: 1.5 !important;
+            }
+            
+            /* Better spacing for bullet lists on mobile */
+            li {
+                margin-bottom: 0.5rem;
+            }
+        }
+        
+        /* Tablet adjustments */
+        @media (min-width: 641px) and (max-width: 1024px) {
+            .hero-title {
+                font-size: 2.5rem;
+                line-height: 1.2;
+            }
+            
+            .cta-button {
+                padding: 1rem 2rem;
+                font-size: 1.25rem;
+            }
+            
+            .workbook-mockup {
+                transform: perspective(800px) rotateY(-3deg) rotateX(1deg);
+            }
+        }
+        
+        /* Performance optimizations */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            
+            .workbook-mockup {
+                transform: none !important;
+            }
+            
+            .hero-bg {
+                background-attachment: scroll;
+            }
+        }
+    </style>
+</head>
+<body class="bg-white">
+
+    <!-- Header with Logo -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-sm shadow-sm">
+        <div class="flex justify-start px-4 py-3">
+            <img 
+                src="https://i.ibb.co/QjntVNkN/68132ab4de810-65cff5815df8b-Educ-Amour-Logo640x640.webp" 
+                alt="EducAmour Logo" 
+                class="h-12 md:h-14 w-auto"
+                loading="eager"
+            >
+        </div>
+    </header>
+
+    <!-- NOUVELLE HERO SECTION -->
+    <section class="relative min-h-screen flex items-center hero-bg overflow-hidden">
+        <!-- Floating bubbles -->
+        <div class="floating-bubble w-32 h-32 bg-[#F28C28] rounded-full top-1/4 left-10 opacity-5"></div>
+        <div class="floating-bubble w-48 h-48 bg-[#C94A3A] rounded-full bottom-1/4 right-10 opacity-5 animation-delay-2000"></div>
+        <div class="floating-bubble w-24 h-24 bg-[#F28C28] rounded-full top-3/4 left-1/4 opacity-3 animation-delay-1000"></div>
+        
+        <div class="container mx-auto px-6 md:px-12 py-12 md:py-20 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-8 md:gap-12 items-center">
+                <!-- TEXTE À GAUCHE -->
+                <div class="animate-on-load animate-fade-in-up opacity-0">
+                    <!-- Small intro text -->
+                    <p class="text-sm md:text-base lg:text-lg font-body font-light tracking-widest uppercase text-[#C94A3A] mb-4 md:mb-6">
+                        Pour les parents épuisés mais engagés
+                    </p>
+                    
+                    <!-- Main headline -->
+                    <h1 class="font-display font-bold text-3xl md:text-5xl lg:text-6xl text-[#3A3A3A] mb-4 md:mb-6 leading-tight hero-title">
+                        Quand tu es à bout, ce n'est pas parce que tu es une <span class="text-[#C94A3A]">mauvaise mère</span>.
+                    </h1>
+                    
+                    <h2 class="font-display font-medium text-2xl md:text-3xl lg:text-4xl text-[#3A3A3A] mb-6 md:mb-8 hero-subtitle">
+                        C'est parce que tu es <span class="text-[#F28C28]">désalignée émotionnellement</span>.
+                    </h2>
+                    
+                    <!-- Decorative line -->
+                    <div class="decorative-line mb-6 md:mb-8 animate-on-load animate-fade-in opacity-0 delay-300"></div>
+                    
+                    <!-- Subtitle -->
+                    <p class="text-lg md:text-xl lg:text-2xl font-body font-light text-[#3A3A3A] mb-6 md:mb-8 max-w-2xl hero-description">
+                        Une mini-formation psycho-émotionnelle et spirituelle <em>(grounded)</em> pour les parents d'enfants de 3 à 7 ans, épuisés, dépassés… mais profondément engagés à faire autrement.
+                    </p>
+                    
+                    <!-- Transformation promised -->
+                    <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 md:p-8 mb-6 md:mb-10 shadow-lg hero-promise animate-on-load animate-fade-in-up opacity-0 delay-400">
+                        <p class="text-base md:text-xl lg:text-2xl font-body text-[#3A3A3A] leading-relaxed">
+                            <span class="text-xl md:text-2xl">✨</span> En <strong class="text-[#F28C28]">2 à 3 heures</strong>, Parent Aligné t'aide à reprendre ton calme intérieur, à sortir de la réaction automatique et à redevenir le parent <strong>solide, doux et confiant</strong> que tu veux être.
+                        </p>
+                    </div>
+                    
+                    <!-- CTA Button -->
+                    <a href="#achat" class="cta-button inline-block px-8 md:px-10 py-4 md:py-5 rounded-full text-lg md:text-xl font-semibold font-body shadow-xl animate-on-load animate-fade-in-up opacity-0 delay-500">
+                        <span class="relative z-10">Accéder à la mini-formation Parent Aligné</span>
+                    </a>
+                    
+                    <p class="text-sm md:text-base font-body text-[#3A3A3A] mt-4 md:mt-6 opacity-70 animate-on-load animate-fade-in opacity-0 delay-500">
+                        37 $ CAD • Accès immédiat à vie • Satisfaction garantie
+                    </p>
+                </div>
+                
+                 <!-- IMAGE WORKBOOK À DROITE -->
+                <div class="animate-on-load animate-fade-in-up opacity-0 delay-300">
+                    <div class="relative">
+                        <!-- Sticker sur l'image -->
+                        <div class="absolute top-4 right-4 z-10">
+                            <div class="workbook-sticker">
+                                📘 Workbook inclus
+                            </div>
+                        </div>
+                        
+                        <!-- Conteneur avec effet 3D -->
+                        <div class="workbook-image-container">
+                            <img 
+                                src="https://i.ibb.co.com/your-workbook-image.jpg" 
+                                alt="Workbook Parent Aligné - Exercices pratiques" 
+                                class="workbook-image w-full h-auto rounded-2xl shadow-2xl"
+                                loading="lazy"
+                            >
+                            <!-- Effet d'ombre pour donner du volume -->
+                            <div class="book-shadow"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Note sous l'image -->
+                    <p class="text-center mt-4 text-sm md:text-base font-body text-[#3A3A3A] opacity-70">
+                        Inclus avec la mini-formation • PDF téléchargeable • Exercices pratiques
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Le reste de ton code reste inchangé à partir d'ici -->
+    <!-- Section 2: Tu n'as pas besoin d'être un meilleur parent -->
+    <section class="py-12 md:py-20 lg:py-32 bg-white relative overflow-hidden">
+        <div class="floating-bubble w-40 h-40 bg-[#F28C28] rounded-full top-10 -left-20 opacity-3"></div>
+        <div class="floating-bubble w-28 h-28 bg-[#C94A3A] rounded-full bottom-10 -right-10 opacity-3 animation-delay-1500"></div>
+        
+        <div class="container mx-auto px-6 md:px-12 relative z-10">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex flex-col lg:flex-row gap-8 md:gap-12 items-center">
+                    <!-- IMAGE À GAUCHE -->
+                    <div class="w-full lg:w-2/5 reveal">
+                        <div class="rounded-2xl overflow-hidden shadow-xl">
+                            <img 
+                                src="https://i.ibb.co/CshQbPdb/Jan-27-2026-08-10-22-PM.webp" 
+                                alt="Maman épuisée avec son enfant" 
+                                loading="lazy"
+                                class="w-full h-auto object-cover"
+                            >
+                        </div>
+                    </div>
+                    
+                    <!-- CONTENU À DROITE -->
+                    <div class="w-full lg:w-3/5 flex flex-col justify-center">
+                        <div class="mb-8 md:mb-12">
+                            <h2 class="font-display font-bold text-3xl md:text-4xl lg:text-5xl text-[#C94A3A] mb-4 md:mb-6 reveal">
+                                Tu n'as pas besoin d'être un meilleur parent.
+                            </h2>
+                            <h3 class="font-display font-semibold text-xl md:text-2xl lg:text-4xl text-[#3A3A3A] reveal">
+                                Tu as besoin d'être un parent <span class="text-[#F28C28]">aligné à l'intérieur</span>.
+                            </h3>
+                        </div>
+                        
+                        <div class="space-y-4 md:space-y-6 text-base md:text-lg lg:text-xl font-body text-[#3A3A3A] leading-relaxed reveal">
+                            <p>Ce que tu vis n'est pas un manque d'amour.</p>
+                            <p>Ce n'est pas un échec.</p>
+                            <p>Ce n'est pas une preuve que tu fais mal les choses.</p>
+                            
+                            <div class="bg-[#FFF6ED] rounded-2xl p-4 md:p-6 lg:p-8 my-4 md:my-6">
+                                <p class="text-lg md:text-xl lg:text-2xl font-semibold text-[#F28C28]">
+                                    💡 C'est un manque d'alignement émotionnel.
+                                </p>
+                            </div>
+                            
+                            <p class="italic">
+                                Quand le parent est vidé, fatigué, sous pression permanente, il ne peut pas incarner ce qu'il sait pourtant être juste.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Le vrai problème SANS image -->
+    <section class="py-12 md:py-20 lg:py-32 bg-[#FFF6ED] relative">
+        <div class="container mx-auto px-6 md:px-12">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="font-display font-bold text-3xl md:text-4xl lg:text-6xl text-[#C94A3A] mb-8 md:mb-12 text-center reveal">
+                    Le vrai problème n'est pas ton enfant.
+                </h2>
+                
+                <div class="reveal">
+                    <div class="bg-white rounded-2xl p-6 md:p-8 lg:p-12 shadow-lg mb-6 md:mb-8">
+                        <p class="text-xl md:text-2xl lg:text-3xl font-body text-[#3A3A3A] mb-6 md:mb-8 text-center">
+                            Les crises de ton enfant ne sont que le symptôme.
+                        </p>
+                        
+                        <p class="text-lg md:text-xl lg:text-2xl font-body text-[#3A3A3A] mb-6 md:mb-8">
+                            Le vrai enjeu, c'est ce qui se passe en toi quand elles éclatent :
+                        </p>
+                        
+                        <ul class="space-y-3 md:space-y-4 text-base md:text-lg lg:text-xl font-body text-[#3A3A3A]">
+                            <li class="flex items-start">
+                                <span class="text-[#F28C28] mr-3 text-xl md:text-2xl">•</span>
+                                <span>ton système nerveux débordé</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-[#F28C28] mr-3 text-xl md:text-2xl">•</span>
+                                <span>ta fatigue accumulée</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-[#F28C28] mr-3 text-xl md:text-2xl">•</span>
+                                <span>ta peur de mal faire</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-[#F28C28] mr-3 text-xl md:text-2xl">•</span>
+                                <span>ta perte de pouvoir intérieur</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-4 md:gap-6">
+                        <div class="bg-[#C94A3A] text-white rounded-xl p-4 md:p-6 text-center">
+                            <p class="text-base md:text-lg lg:text-xl font-semibold">
+                                ⚠️ Quand le parent est désaligné, l'enfant perd sa sécurité émotionnelle.
+                            </p>
+                        </div>
+                        <div class="bg-[#F28C28] text-white rounded-xl p-4 md:p-6 text-center">
+                            <p class="text-base md:text-lg lg:text-xl font-semibold">
+                                ✨ Quand le parent se réaligne… l'enfant se régule.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Si tu te reconnais -->
+    <section class="py-12 md:py-20 lg:py-32 bg-white">
+        <div class="container mx-auto px-6 md:px-12">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="font-display font-bold text-3xl md:text-4xl lg:text-6xl text-[#3A3A3A] text-center mb-3 md:mb-4 reveal">
+                    Si tu te reconnais ici,
+                </h2>
+                <p class="font-display text-2xl md:text-3xl lg:text-4xl text-[#F28C28] text-center mb-10 md:mb-16 reveal">
+                    cette formation est pour toi
+                </p>
+                
+                <div class="grid md:grid-cols-2 gap-3 md:gap-4">
+                    <div class="module-card bg-[#FFF6ED] rounded-xl p-4 md:p-5 reveal">
+                        <p class="font-body text-sm md:text-base lg:text-lg">✓ les crises émotionnelles sont fréquentes à la maison</p>
+                    </div>
+                    <div class="module-card bg-[#FFF6ED] rounded-xl p-4 md:p-5 reveal">
+                        <p class="font-body text-sm md:text-base lg:text-lg">✓ tu réagis plus que tu ne choisis tes réponses</p>
+                    </div>
+                    <div class="module-card bg-[#FFF6ED] rounded-xl p-4 md:p-5 reveal">
+                        <p class="font-body text-sm md:text-base lg:text-lg">✓ tu oscilles entre colère, fatigue et culpabilité</p>
+                    </div>
+                    <div class="module-card bg-[#FFF6ED] rounded-xl p-4 md:p-5 reveal">
+                        <p class="font-body text-sm md:text-base lg:text-lg">✓ tu doutes de toi comme maman</p>
+                    </div>
+                    <div class="module-card bg-[#FFF6ED] rounded-xl p-4 md:p-5 reveal">
+                        <p class="font-body text-sm md:text-base lg:text-lg">✓ tu portes seule la charge mentale</p>
+                    </div>
+                    <div class="module-card bg-[#FFF6ED] rounded-xl p-4 md:p-5 reveal">
+                        <p class="font-body text-sm md:text-base lg:text-lg">✓ tu appliques des conseils sans structure et tu abandonnes</p>
+                    </div>
+                    <div class="module-card bg-[#FFF6ED] rounded-xl p-4 md:p-5 reveal">
+                        <p class="font-body text-sm md:text-base lg:text-lg">✓ tu sais ce que tu voudrais faire… sans réussir à l'incarner</p>
+                    </div>
+                    <div class="module-card bg-[#FFF6ED] rounded-xl p-4 md:p-5 reveal">
+                        <p class="font-body text-sm md:text-base lg:text-lg">✓ tu as peur de mal faire ou de blesser ton enfant</p>
+                    </div>
+                    <div class="module-card bg-[#FFF6ED] rounded-xl p-4 md:p-5 reveal">
+                        <p class="font-body text-sm md:text-base lg:text-lg">✓ tu survis au quotidien au lieu de le vivre</p>
+                    </div>
+                    <div class="module-card bg-[#FFF6ED] rounded-xl p-4 md:p-5 reveal">
+                        <p class="font-body text-sm md:text-base lg:text-lg">✓ tu te sens déconnectée de la maman que tu aimerais être</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: La solution -->
+    <section class="py-12 md:py-20 lg:py-32 bg-[#FFF6ED] relative">
+        <div class="floating-bubble w-36 h-36 bg-[#F28C28] rounded-full top-20 right-20 opacity-3"></div>
+        
+        <div class="container mx-auto px-6 md:px-12 relative z-10">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="font-display font-bold text-3xl md:text-4xl lg:text-6xl text-[#C94A3A] mb-8 md:mb-12 reveal">
+                    La solution : <span class="text-[#F28C28]">Parent Aligné</span>
+                </h2>
+                
+                <div class="bg-white rounded-2xl p-6 md:p-10 lg:p-14 shadow-xl mb-6 md:mb-10 reveal">
+                    <p class="text-lg md:text-2xl lg:text-3xl font-body text-[#3A3A3A] leading-relaxed mb-6 md:mb-8">
+                        Parent Aligné est une mini-formation conçue pour les parents épuisés, à fleur de peau, qui n'ont plus l'énergie de suivre un programme lourd ou théorique.
+                    </p>
+                    
+                    <div class="bg-[#FFF6ED] rounded-xl p-6 md:p-8 mb-6 md:mb-8">
+                        <p class="text-lg md:text-2xl lg:text-3xl font-semibold text-[#3A3A3A]">
+                            ✨ En <span class="text-[#F28C28]">2 à 3 heures seulement</span>, tu reprends le pouvoir sur tes réactions, tu retrouves ton calme intérieur et tu poses les bases d'une parentalité plus sereine, stable et consciente.
+                        </p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 text-center">
+                        <div>
+                            <p class="text-base md:text-lg lg:text-xl font-semibold text-[#F28C28] mb-2">À ton rythme.</p>
+                        </div>
+                        <div>
+                            <p class="text-base md:text-lg lg:text-xl font-semibold text-[#F28C28] mb-2">Sans pression.</p>
+                        </div>
+                        <div>
+                            <p class="text-base md:text-lg lg:text-xl font-semibold text-[#F28C28] mb-2">Sans jugement.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <a href="#achat" class="cta-button inline-block px-8 md:px-10 py-4 md:py-5 rounded-full text-lg md:text-xl lg:text-2xl font-semibold font-body shadow-xl reveal">
+                    <span class="relative z-10">Je choisis le calme</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 6: Ce que tu reçois avec mockup -->
+    <section class="py-12 md:py-20 lg:py-32 bg-white">
+        <div class="container mx-auto px-6 md:px-12">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="font-display font-bold text-3xl md:text-4xl lg:text-6xl text-[#3A3A3A] text-center mb-10 md:mb-16 reveal">
+                    Ce que tu reçois
+                </h2>
+                
+                <div class="grid lg:grid-cols-2 gap-8 md:gap-12 items-center">
+                    <!-- Mockup de la plateforme -->
+                    <div class="reveal order-2 lg:order-1">
+                        <div class="mockup-container p-4 md:p-6 lg:p-8">
+                            <div class="mockup-screen">
+                                <!-- Header du mockup -->
+                                <div class="mockup-header">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-2 h-2 md:w-3 md:h-3 rounded-full bg-red-500"></div>
+                                        <div class="w-2 h-2 md:w-3 md:h-3 rounded-full bg-yellow-500"></div>
+                                        <div class="w-2 h-2 md:w-3 md:h-3 rounded-full bg-green-500"></div>
+                                    </div>
+                                    <div class="text-white font-bold font-display text-sm md:text-base lg:text-lg">Parent Aligné</div>
+                                    <div class="w-6 h-6 md:w-8 md:h-8 rounded-full bg-white/20 flex items-center justify-center text-white text-xs md:text-base">
+                                        👤
+                                    </div>
+                                </div>
+                                
+                                <!-- Contenu du mockup -->
+                                <div class="mockup-content">
+                                    <div class="flex items-center justify-between mb-4 md:mb-6">
+                                        <h3 class="font-display font-bold text-sm md:text-base lg:text-xl text-[#3A3A3A]">Module 1 : Introduction</h3>
+                                        <span class="text-xs md:text-sm text-[#F28C28] font-semibold">65% complété</span>
+                                    </div>
+                                    
+                                    <!-- Barre de progression -->
+                                    <div class="mockup-progress">
+                                        <div class="mockup-progress-bar"></div>
+                                    </div>
+                                    
+                                    <div class="mt-6 md:mt-8">
+                                        <div class="mockup-module">
+                                            <div class="flex items-center justify-between">
+                                                <div class="flex-1">
+                                                    <h4 class="font-bold text-[#3A3A3A] text-xs md:text-sm">📹 Vidéo 1 : L'alignement intérieur</h4>
+                                                    <p class="text-xs text-gray-600">Durée : 12 min</p>
+                                                </div>
+                                                <div class="mockup-play-btn w-10 h-10 md:w-12 md:h-12 text-sm md:text-base">▶</div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="mockup-module">
+                                            <div class="flex items-center justify-between">
+                                                <div class="flex-1">
+                                                    <h4 class="font-bold text-[#3A3A3A] text-xs md:text-sm">📹 Vidéo 2 : Les 3 piliers</h4>
+                                                    <p class="text-xs text-gray-600">Durée : 15 min</p>
+                                                </div>
+                                                <span class="text-[#F28C28] font-bold text-sm md:text-base">▶</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="mockup-module">
+                                            <div class="flex items-center justify-between">
+                                                <div class="flex-1">
+                                                    <h4 class="font-bold text-[#3A3A3A] text-xs md:text-sm">📘 Workbook : Exercices pratiques</h4>
+                                                    <p class="text-xs text-gray-600">Téléchargeable</p>
+                                                </div>
+                                                <span class="text-[#F28C28] font-bold text-sm md:text-base">📥</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="mockup-module opacity-60">
+                                            <div class="flex items-center justify-between">
+                                                <div class="flex-1">
+                                                    <h4 class="font-bold text-gray-400 text-xs md:text-sm">📹 Vidéo 3 : Mise en pratique</h4>
+                                                    <p class="text-xs text-gray-400">Durée : 18 min</p>
+                                                </div>
+                                                <span class="text-gray-400 text-sm md:text-base">🔒</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mt-4 md:mt-6 pt-4 md:pt-6 border-t border-gray-200">
+                                        <div class="flex justify-between items-center">
+                                            <div class="flex-1">
+                                                <p class="text-xs text-gray-600">Prochain module :</p>
+                                                <p class="font-bold text-[#C94A3A] text-xs md:text-sm">Module 2 : Apaiser ton système nerveux</p>
+                                            </div>
+                                            <span class="text-lg md:text-2xl">⏭️</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-6 md:mt-8 text-center">
+                                <p class="text-sm md:text-base lg:text-lg font-body text-[#3A3A3A]">
+                                    <span class="text-[#F28C28] font-bold">Interface intuitive</span> • <span class="text-[#F28C28] font-bold">Progression suivie</span> • <span class="text-[#F28C28] font-bold">Accès mobile</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Description des contenus -->
+                    <div class="space-y-6 md:space-y-8 reveal order-1 lg:order-2">
+                        <!-- Mini-formation -->
+                        <div class="bg-[#FFF6ED] rounded-2xl p-6 md:p-8">
+                            <h3 class="font-display font-bold text-xl md:text-2xl text-[#C94A3A] mb-4 md:mb-6">
+                                Mini-formation Parent Aligné
+                            </h3>
+                            <ul class="space-y-2 md:space-y-3 text-base md:text-lg lg:text-xl font-body text-[#3A3A3A]">
+                                <li class="flex items-start">
+                                    <span class="checkmark mr-3 text-lg md:text-xl">✓</span>
+                                    <span>2 à 3 heures de contenu vidéo HD</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="checkmark mr-3 text-lg md:text-xl">✓</span>
+                                    <span>5 modules clairs et progressifs</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="checkmark mr-3 text-lg md:text-xl">✓</span>
+                                    <span>3 à 6 vidéos courtes par module</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="checkmark mr-3 text-lg md:text-xl">✓</span>
+                                    <span>Accès à vie depuis ton espace membre</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="checkmark mr-3 text-lg md:text-xl">✓</span>
+                                    <span>À ton rythme, pause possible</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="checkmark mr-3 text-lg md:text-xl">✓</span>
+                                    <span>Interface responsive (mobile & ordinateur)</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <!-- Workbook -->
+                        <div class="bg-[#FFF6ED] rounded-2xl p-6 md:p-8">
+                            <h3 class="font-display font-bold text-xl md:text-2xl text-[#C94A3A] mb-4 md:mb-6">
+                                Workbook & exercices
+                            </h3>
+                            <ul class="space-y-2 md:space-y-3 text-base md:text-lg lg:text-xl font-body text-[#3A3A3A]">
+                                <li class="flex items-start">
+                                    <span class="checkmark mr-3 text-lg md:text-xl">✓</span>
+                                    <span>exercices d'intégration émotionnelle</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="checkmark mr-3 text-lg md:text-xl">✓</span>
+                                    <span>passages à l'action concrets</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="checkmark mr-3 text-lg md:text-xl">✓</span>
+                                    <span>ancrage dans le quotidien réel</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="checkmark mr-3 text-lg md:text-xl">✓</span>
+                                    <span>format PDF téléchargeable</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="checkmark mr-3 text-lg md:text-xl">✓</span>
+                                    <span>fiches pratiques réutilisables</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 7: Les modules améliorée -->
+    <section class="py-10 md:py-16 lg:py-24 bg-[#FFF6ED]">
+        <div class="container mx-auto px-6 md:px-12">
+            <div class="max-w-5xl mx-auto">
+                <h2 class="font-display font-bold text-3xl md:text-4xl lg:text-5xl text-[#3A3A3A] text-center mb-8 md:mb-12 reveal">
+                    Les 5 modules essentiels
+                </h2>
+                
+                <div class="space-y-4 md:space-y-6">
+                    <!-- Module 1 -->
+                    <div class="module-card-improved bg-white rounded-xl p-4 md:p-6 reveal flex items-start gap-3 md:gap-4">
+                        <div class="flex-shrink-0">
+                            <div class="w-10 h-10 md:w-12 md:h-12 bg-[#F28C28] text-white rounded-full flex items-center justify-center font-display font-bold text-lg md:text-xl">
+                                1
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-lg md:text-xl lg:text-2xl text-[#F28C28] mb-1 md:mb-2">
+                                Reprendre le pouvoir sur tes réactions
+                            </h3>
+                            <p class="font-body text-[#3A3A3A] text-sm md:text-base lg:text-lg">
+                                Comprendre pourquoi tu exploses… et comment reprendre le contrôle avant la crise.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Module 2 -->
+                    <div class="module-card-improved bg-white rounded-xl p-4 md:p-6 reveal flex items-start gap-3 md:gap-4">
+                        <div class="flex-shrink-0">
+                            <div class="w-10 h-10 md:w-12 md:h-12 bg-[#F28C28] text-white rounded-full flex items-center justify-center font-display font-bold text-lg md:text-xl">
+                                2
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-lg md:text-xl lg:text-2xl text-[#F28C28] mb-1 md:mb-2">
+                                Apaiser ton système nerveux
+                            </h3>
+                            <p class="font-body text-[#3A3A3A] text-sm md:text-base lg:text-lg">
+                                Des outils concrets pour calmer ton corps et ton esprit quand la tempête monte.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Module 3 -->
+                    <div class="module-card-improved bg-white rounded-xl p-4 md:p-6 reveal flex items-start gap-3 md:gap-4">
+                        <div class="flex-shrink-0">
+                            <div class="w-10 h-10 md:w-12 md:h-12 bg-[#F28C28] text-white rounded-full flex items-center justify-center font-display font-bold text-lg md:text-xl">
+                                3
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-lg md:text-xl lg:text-2xl text-[#F28C28] mb-1 md:mb-2">
+                                Comprendre les émotions de ton enfant sans t'y noyer
+                            </h3>
+                            <p class="font-body text-[#3A3A3A] text-sm md:text-base lg:text-lg">
+                                Décoder les crises sans t'oublier.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Module 4 -->
+                    <div class="module-card-improved bg-white rounded-xl p-4 md:p-6 reveal flex items-start gap-3 md:gap-4">
+                        <div class="flex-shrink-0">
+                            <div class="w-10 h-10 md:w-12 md:h-12 bg-[#F28C28] text-white rounded-full flex items-center justify-center font-display font-bold text-lg md:text-xl">
+                                4
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-lg md:text-xl lg:text-2xl text-[#F28C28] mb-1 md:mb-2">
+                                La posture du Parent Aligné
+                            </h3>
+                            <p class="font-body text-[#3A3A3A] text-sm md:text-base lg:text-lg">
+                                Passer du parent réactif au parent leader : calme, clair, sécurisant.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Module 5 -->
+                    <div class="module-card-improved bg-white rounded-xl p-4 md:p-6 reveal flex items-start gap-3 md:gap-4">
+                        <div class="flex-shrink-0">
+                            <div class="w-10 h-10 md:w-12 md:h-12 bg-[#F28C28] text-white rounded-full flex items-center justify-center font-display font-bold text-lg md:text-xl">
+                                5
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-lg md:text-xl lg:text-2xl text-[#F28C28] mb-1 md:mb-2">
+                                Incarner le calme dans le quotidien réel
+                            </h3>
+                            <p class="font-body text-[#3A3A3A] text-sm md:text-base lg:text-lg">
+                                Transformer la compréhension en actions concrètes.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 8: Transformation -->
+    <section class="py-12 md:py-20 lg:py-32 bg-white">
+        <div class="container mx-auto px-6 md:px-12">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="font-display font-bold text-3xl md:text-4xl lg:text-6xl text-[#C94A3A] text-center mb-10 md:mb-16 reveal">
+                    Ce que cette formation va transformer pour toi
+                </h2>
+                
+                <div class="bg-[#FFF6ED] rounded-2xl p-6 md:p-10 lg:p-14 mb-6 md:mb-10 reveal">
+                    <p class="text-xl md:text-2xl lg:text-3xl font-body font-semibold text-[#3A3A3A] mb-6 md:mb-8 text-center">
+                        Grâce à Parent Aligné :
+                    </p>
+                    
+                    <div class="grid md:grid-cols-2 gap-3 md:gap-4">
+                        <div class="flex items-start">
+                            <span class="text-[#F28C28] text-xl md:text-2xl mr-2 md:mr-3">→</span>
+                            <p class="font-body text-sm md:text-base lg:text-lg">tu comprends les émotions de ton enfant sans te laisser envahir</p>
+                        </div>
+                        <div class="flex items-start">
+                            <span class="text-[#F28C28] text-xl md:text-2xl mr-2 md:mr-3">→</span>
+                            <p class="font-body text-sm md:text-base lg:text-lg">tu gères les crises avec calme, clarté et assurance</p>
+                        </div>
+                        <div class="flex items-start">
+                            <span class="text-[#F28C28] text-xl md:text-2xl mr-2 md:mr-3">→</span>
+                            <p class="font-body text-sm md:text-base lg:text-lg">tu poses des limites avec amour et fermeté</p>
+                        </div>
+                        <div class="flex items-start">
+                            <span class="text-[#F28C28] text-xl md:text-2xl mr-2 md:mr-3">→</span>
+                            <p class="font-body text-sm md:text-base lg:text-lg">tu te sens plus stable, confiante et alignée</p>
+                        </div>
+                        <div class="flex items-start">
+                            <span class="text-[#F28C28] text-xl md:text-2xl mr-2 md:mr-3">→</span>
+                            <p class="font-body text-sm md:text-base lg:text-lg">tu incarnes un parent leader, naturellement respecté</p>
+                        </div>
+                        <div class="flex items-start">
+                            <span class="text-[#F28C28] text-xl md:text-2xl mr-2 md:mr-3">→</span>
+                            <p class="font-body text-sm md:text-base lg:text-lg">tu te libères de la culpabilité parentale</p>
+                        </div>
+                        <div class="flex items-start col-span-full justify-center">
+                            <span class="text-[#F28C28] text-xl md:text-2xl mr-2 md:mr-3">→</span>
+                            <p class="font-body text-sm md:text-base lg:text-lg font-semibold">tu retrouves de la fierté dans ton rôle de maman</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center">
+                    <p class="text-2xl md:text-3xl lg:text-4xl font-display font-semibold text-[#C94A3A] reveal">
+                        ✨ Tu passes de la survie à la présence.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="py-12 md:py-20 lg:py-32 bg-[#FFF6ED] relative">
+        <div class="floating-bubble w-32 h-32 bg-[#C94A3A] rounded-full bottom-20 left-10 opacity-3"></div>
+        
+        <div class="container mx-auto px-6 md:px-12 relative z-10">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="font-display font-bold text-3xl md:text-4xl lg:text-6xl text-[#3A3A3A] text-center mb-8 md:mb-12 reveal">
+                    Qui suis-je ?
+                </h2>
+                
+                <div class="bg-white rounded-2xl p-6 md:p-10 lg:p-14 shadow-lg reveal">
+                    <div class="flex flex-col md:flex-row items-center gap-6 md:gap-8">
+                        
+                        <div class="w-48 h-48 md:w-56 md:h-56 lg:w-72 lg:h-72 rounded-full overflow-hidden flex-shrink-0">
+                            <img 
+                                src="https://i.ibb.co/ymK4fD38/68cf1149d7b5d-Kim-Desinat3.webp" 
+                                alt="Kim Désinat - Accompagnatrice en parentalité consciente"
+                                loading="lazy"
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                        
+                        <div>
+                            <h3 class="font-display font-bold text-2xl md:text-3xl text-[#C94A3A] mb-2">
+                                Kim Désinat
+                            </h3>
+                            <p class="text-base md:text-lg lg:text-xl font-body text-[#3A3A3A] italic mb-4 md:mb-6">
+                                Fondatrice de l'Académie Éducamour, mentor et stratège en transformation parentale
+                            </p>
+                            
+                            <div class="space-y-3 md:space-y-4 text-sm md:text-base lg:text-lg font-body text-[#3A3A3A] leading-relaxed">
+                                <p>
+                                    Ma mission est d'aider les parents à retrouver leur confiance et leur solidité intérieure, afin d'exercer leur autorité avec clarté et assurance — pour restaurer la paix, l'honneur et l'harmonie dans leur foyer, et élever des enfants forts de l'intérieur.
+                                </p>
+                                
+                                <p>
+                                    Mon approche unit l'intelligence émotionnelle, la sagesse spirituelle et la bienveillance éducative, pour transformer les relations familiales de l'intérieur vers l'extérieur.
+                                </p>
+                                
+                                <div class="bg-[#FFF6ED] rounded-xl p-3 md:p-4 my-3 md:my-4">
+                                    <p class="text-xs md:text-sm font-semibold text-[#F28C28]">
+                                        🏆 Prix du Champion de la Diversité - Conseil Catholique de l'Est de l'Ontario
+                                    </p>
+                                </div>
+                                
+                                <p class="italic text-[#C94A3A] font-semibold text-base md:text-lg lg:text-xl pt-2">
+                                    "Chaque parent a le pouvoir de rétablir la paix à la maison — un geste, une parole, une limite à la fois."
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 9: C'est quoi / C'est pas quoi -->
+    <section class="py-12 md:py-20 lg:py-32 bg-white">
+        <div class="container mx-auto px-6 md:px-12">
+            <div class="max-w-5xl mx-auto">
+                <div class="grid md:grid-cols-2 gap-6 md:gap-8">
+                    <!-- C'est -->
+                    <div class="reveal">
+                        <div class="bg-[#F28C28] text-white rounded-t-2xl p-4 md:p-6 text-center">
+                            <h3 class="font-display font-bold text-xl md:text-2xl">✅ C'est</h3>
+                        </div>
+                        <div class="bg-[#FFF6ED] rounded-b-2xl p-6 md:p-8">
+                            <ul class="space-y-2 md:space-y-3 text-sm md:text-base lg:text-lg font-body text-[#3A3A3A]">
+                                <li class="flex items-start">
+                                    <span class="text-[#F28C28] mr-2 md:mr-3 text-lg md:text-xl">•</span>
+                                    <span>un déclic émotionnel puissant</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-[#F28C28] mr-2 md:mr-3 text-lg md:text-xl">•</span>
+                                    <span>un réalignement intérieur rapide</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-[#F28C28] mr-2 md:mr-3 text-lg md:text-xl">•</span>
+                                    <span>une base solide pour transformer ta parentalité</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-[#F28C28] mr-2 md:mr-3 text-lg md:text-xl">•</span>
+                                    <span>un espace sécurisant et sans jugement</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Ce n'est pas -->
+                    <div class="reveal">
+                        <div class="bg-[#C94A3A] text-white rounded-t-2xl p-4 md:p-6 text-center">
+                            <h3 class="font-display font-bold text-xl md:text-2xl">❌ Ce n'est pas</h3>
+                        </div>
+                        <div class="bg-[#FFF6ED] rounded-b-2xl p-6 md:p-8">
+                            <ul class="space-y-2 md:space-y-3 text-sm md:text-base lg:text-lg font-body text-[#3A3A3A]">
+                                <li class="flex items-start">
+                                    <span class="text-[#C94A3A] mr-2 md:mr-3 text-lg md:text-xl">•</span>
+                                    <span>une méthode rigide</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-[#C94A3A] mr-2 md:mr-3 text-lg md:text-xl">•</span>
+                                    <span>une promesse magique</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-[#C94A3A] mr-2 md:mr-3 text-lg md:text-xl">•</span>
+                                    <span>un programme lourd</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-[#C94A3A] mr-2 md:mr-3 text-lg md:text-xl">•</span>
+                                    <span>une remise en question de ta valeur comme parent</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 10: FAQ (Version accordéon compacte) -->
+    <section class="py-10 md:py-16 lg:py-24 bg-[#FFF6ED]">
+        <div class="container mx-auto px-6 md:px-12">
+            <div class="max-w-3xl mx-auto">
+                <h2 class="font-display font-bold text-3xl md:text-4xl lg:text-5xl text-[#3A3A3A] text-center mb-8 md:mb-12 reveal">
+                    Questions fréquentes
+                </h2>
+                
+                <div class="faq-container">
+                    <!-- FAQ 1 -->
+                    <div class="faq-item reveal">
+                        <div class="faq-question" onclick="toggleFAQ(1)">
+                            <h3 class="font-display font-bold text-base md:text-xl lg:text-2xl text-[#F28C28]">
+                                Est-ce que cette formation est pour moi si je suis vraiment à bout ?
+                            </h3>
+                        </div>
+                        <div class="faq-answer" id="faq-answer-1">
+                            <p class="font-body text-[#3A3A3A] text-sm md:text-base lg:text-lg">
+                                Oui. Parent Aligné a été conçu pour les parents épuisés, qui n'ont plus l'énergie de chercher partout. L'interface est intuitive, le contenu est découpé en petites sections faciles à digérer, et tu peux aller à ton rythme.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- FAQ 2 -->
+                    <div class="faq-item reveal">
+                        <div class="faq-question" onclick="toggleFAQ(2)">
+                            <h3 class="font-display font-bold text-base md:text-xl lg:text-2xl text-[#F28C28]">
+                                Est-ce que ça va régler toutes les crises de mon enfant ?
+                            </h3>
+                        </div>
+                        <div class="faq-answer" id="faq-answer-2">
+                            <p class="font-body text-[#3A3A3A] text-sm md:text-base lg:text-lg">
+                                Non. Ce n'est pas une baguette magique. Mais quand le parent se régule, les crises diminuent naturellement en intensité et en fréquence. La formation te donne des outils concrets pour gérer les situations difficiles.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- FAQ 3 -->
+                    <div class="faq-item reveal">
+                        <div class="faq-question" onclick="toggleFAQ(3)">
+                            <h3 class="font-display font-bold text-base md:text-xl lg:text-2xl text-[#F28C28]">
+                                Je connais déjà la parentalité bienveillante, est-ce que j'apprendrai quelque chose ?
+                            </h3>
+                        </div>
+                        <div class="faq-answer" id="faq-answer-3">
+                            <p class="font-body text-[#3A3A3A] text-sm md:text-base lg:text-lg">
+                                Oui, car ici on travaille l'incarnation réelle, pas la théorie. Beaucoup de parents connaissent la théorie mais peinent à l'appliquer. Parent Aligné te donne les clés pour incarner ce que tu sais déjà être juste.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- FAQ 4 -->
+                    <div class="faq-item reveal">
+                        <div class="faq-question" onclick="toggleFAQ(4)">
+                            <h3 class="font-display font-bold text-base md:text-xl lg:text-2xl text-[#F28C28]">
+                                Je manque de temps. Comment se présente la formation ?
+                            </h3>
+                        </div>
+                        <div class="faq-answer" id="faq-answer-4">
+                            <p class="font-body text-[#3A3A3A] text-sm md:text-base lg:text-lg">
+                                La formation est courte (2-3 heures), accessible à vie, et découpée en vidéos courtes (10-20 min). Tu peux la suivre sur ton téléphone, tablette ou ordinateur, quand tu as quelques minutes. L'interface te montre ta progression pour reprendre facilement où tu t'es arrêtée.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 11: Prix & CTA final -->
+    <section id="achat" class="py-12 md:py-20 lg:py-32 bg-white relative">
+        <div class="floating-bubble w-40 h-40 bg-[#F28C28] rounded-full top-1/4 left-1/4 opacity-3"></div>
+        <div class="floating-bubble w-28 h-28 bg-[#C94A3A] rounded-full bottom-1/4 right-1/4 opacity-3 animation-delay-1000"></div>
+        
+        <div class="container mx-auto px-6 md:px-12 relative z-10">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="font-display font-bold text-3xl md:text-4xl lg:text-6xl text-[#3A3A3A] mb-8 md:mb-12 reveal">
+                    Prête à te réaligner ?
+                </h2>
+                
+                <!-- Prix card -->
+                <div class="bg-[#FFF6ED] rounded-3xl p-6 md:p-10 lg:p-14 shadow-2xl mb-6 md:mb-10 reveal">
+                    <!-- Valeur -->
+                    <div class="mb-6 md:mb-8">
+                        <p class="text-base md:text-lg font-body text-[#3A3A3A] mb-3 md:mb-4">Valeur réelle :</p>
+                        <ul class="space-y-2 text-left max-w-sm mx-auto text-[#3A3A3A] font-body text-sm md:text-base lg:text-lg">
+                            <li class="flex justify-between">
+                                <span>Mini-formation Parent Aligné :</span>
+                                <span class="font-semibold">127 $</span>
+                            </li>
+                            <li class="flex justify-between">
+                                <span>Workbook + exercices :</span>
+                                <span class="font-semibold">37 $</span>
+                            </li>
+                            <li class="flex justify-between">
+                                <span>Accès à vie + plateforme :</span>
+                                <span class="font-semibold">47 $</span>
+                            </li>
+                            <li class="flex justify-between border-t-2 border-[#F28C28] pt-2 mt-2">
+                                <span class="font-semibold text-base md:text-lg">Valeur totale :</span>
+                                <span class="font-bold text-xl md:text-2xl">211 $</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Offre -->
+                    <div class="bg-white rounded-2xl p-6 md:p-8 mb-6 md:mb-8">
+                        <p class="text-xl md:text-2xl font-display font-semibold text-[#C94A3A] mb-3 md:mb-4">
+                            🎉 Offre de lancement
+                        </p>
+                        <div class="flex items-center justify-center gap-3 md:gap-4 mb-3 md:mb-4">
+                            <span class="price-old text-2xl md:text-3xl font-body text-[#3A3A3A] opacity-50">127 $</span>
+                            <span class="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-display font-bold text-[#F28C28]">37 $</span>
+                            <span class="text-xl md:text-2xl font-body text-[#3A3A3A]">CAD</span>
+                        </div>
+                        <p class="text-base md:text-lg lg:text-xl font-body text-[#3A3A3A] italic">
+                            Un investissement accessible pour un réalignement profond.
+                        </p>
+                    </div>
+                    
+                    <!-- CTA -->
+                    <a href="#" class="cta-button inline-block px-8 md:px-12 py-4 md:py-6 rounded-full text-lg md:text-xl lg:text-2xl font-bold font-body shadow-2xl mb-4 md:mb-6">
+                        <span class="relative z-10">Accéder maintenant à Parent Aligné</span>
+                    </a>
+                    
+                    <p class="text-xs md:text-sm lg:text-base font-body text-[#3A3A3A] opacity-70">
+                        ✓ Accès immédiat • Paiement sécurisé • Satisfaction garantie
+                    </p>
+                </div>
+                
+                <!-- Garantie ou message final -->
+                <div class="reveal">
+                    <p class="text-base md:text-lg lg:text-xl font-body text-[#3A3A3A] leading-relaxed">
+                        Tu mérites de te sentir <strong class="text-[#F28C28]">calme, confiante et alignée</strong>.<br>
+                        Tu mérites de vivre ta parentalité, pas de la subir.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 md:py-12 bg-[#3A3A3A] text-white">
+        <div class="container mx-auto px-6 text-center">
+            <p class="font-display text-2xl md:text-3xl mb-3 md:mb-4">EducAmour</p>
+            <p class="font-body text-sm md:text-base opacity-70 mb-3 md:mb-4">
+                Parent Aligné - Mini-formation psycho-émotionnelle
+            </p>
+            <p class="font-body text-xs md:text-sm opacity-60">
+                © 2026 EducAmour. Tous droits réservés.
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Initial animations on page load
+        window.addEventListener('load', function() {
+            const animatedElements = document.querySelectorAll('.animate-on-load');
+            animatedElements.forEach(el => {
+                el.style.opacity = '1';
+            });
+        });
+        
+        // Scroll reveal animation
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            
+            revealElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const revealPoint = 100;
+                
+                if (elementTop < windowHeight - revealPoint) {
+                    element.classList.add('active');
+                }
+            });
+        };
+        
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll(); // Initial check
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // FAQ Accordion functionality
+        function toggleFAQ(id) {
+            const answer = document.getElementById(`faq-answer-${id}`);
+            const question = answer.previousElementSibling;
+            
+            // Toggle active class on question
+            question.classList.toggle('active');
+            
+            // Toggle answer visibility
+            answer.classList.toggle('open');
+        }
+        
+        // Add animation delays for bubbles
+        document.querySelectorAll('.animation-delay-1000').forEach(el => {
+            el.style.animationDelay = '1s';
+        });
+        document.querySelectorAll('.animation-delay-2000').forEach(el => {
+            el.style.animationDelay = '2s';
+        });
+        document.querySelectorAll('.animation-delay-1500').forEach(el => {
+            el.style.animationDelay = '1.5s';
+        });
+        
+        // Animation pour le mockup (effet de progression)
+        document.addEventListener('DOMContentLoaded', function() {
+            const progressBar = document.querySelector('.mockup-progress-bar');
+            if (progressBar) {
+                // Animation de la barre de progression
+                setTimeout(() => {
+                    progressBar.style.transition = 'width 2s ease-in-out';
+                    progressBar.style.width = '65%';
+                }, 500);
+                
+                // Animation des éléments du mockup
+                const mockupModules = document.querySelectorAll('.mockup-module');
+                mockupModules.forEach((module, index) => {
+                    setTimeout(() => {
+                        module.style.opacity = '1';
+                        module.style.transform = 'translateY(0)';
+                    }, 300 + (index * 200));
+                });
+            }
+        });
+    </script>
+</body>
+</html>
